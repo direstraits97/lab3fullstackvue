@@ -1,0 +1,36 @@
+@import url("https://fonts.googleapis.com/css2?family=Anta&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap");
+
+body {
+  margin: 0;
+  line-height: 1.7em;
+  font-family: "Anta", sans-serif;
+  background-image: linear-gradient(
+    to right,
+    rgb(104, 71, 117),
+    rgb(143, 65, 34)
+  );
+}
+p {
+  font-family: "Google Sans", sans-serif;
+}
+main {
+  width: 70%;
+  margin-left: auto;
+  margin-right: auto;
+}
+section {
+  background-color: rgba(100, 99, 100, 0.534);
+  border-radius: 5px;
+  box-shadow: 0px 1px 10px 5px rgb(37, 37, 37);
+  padding: 1%;
+  margin-top: 70px;
+  margin-bottom: 70px;
+}
+section p {
+  width: 70%;
+  margin-left: auto;
+  margin-right: auto;
+}
+h2 {
+  text-align: center;
+}
