@@ -14,14 +14,18 @@
           </thead>
           <tbody>
             <tr v-for="game in gameData" :key="game.id">
+              <!--Foreach som skapar en ny rad för varje objekt i API:et.-->
               <td>{{ game.name }}</td>
               <td>{{ game.year ?? "-" }}</td>
+              <!--År är inte ett måste, så om det uteblir skrivs ett '-' ur istället.-->
               <td>{{ game.played ? "Ja" : "Nej" }}</td>
+              <!--Om värdet är true så skrivs 'Ja' ut, annars 'Nej'.-->
               <td>
                 <Button
                   button-title="Radera"
                   @button-click="deleteGame(game._id)"
                 />
+                <!--Knapp-komponent används tillsammans med text som ska finnas i knappen. Vid klick triggas delete-funktion där id skickas med som argument.-->
               </td>
             </tr>
           </tbody>
@@ -31,7 +35,9 @@
     <section>
       <h2>Lägg till spel</h2>
       <form @submit.prevent="onSubmit">
+        <!--Förhindra formulärinnehåll från att hamna i adressraden.-->
         <p class="error">{{ error }}</p>
+        <!--Plats för felmeddelande. (reaktivitet)-->
         <div class="labelinput">
           <label for="gamename">Namn:*</label>
           <input
@@ -41,6 +47,7 @@
             v-model="name"
             class="inputsize"
           />
+          <!--Exempel på ref som kopplas samman med ett inputfält. (two-way-binding)-->
         </div>
         <br />
         <div class="labelinput">
@@ -80,47 +87,53 @@
           </div>
         </div>
         <p class="confirmation">{{ confirmation }}</p>
+        <!--Bekräftelsemeddelande-->
         <div class="buttonholder">
           <Button button-title="Lägg till" @button-click="addGame()" />
+          <!--Funktion för att lägga till spel i API:et.-->
         </div>
       </form>
     </section>
   </main>
 </template>
 <script setup>
-import Button from "@/components/Button.vue";
-import { ref } from "vue";
+import Button from "@/components/Button.vue"; //Importera komponent.
+import { ref } from "vue"; //Reaktiva variabler.
 
 fetchData();
 
-const gameData = ref([]);
-const url = "http://localhost:3000/games";
+const gameData = ref([]); //Plats för array med speldata.
+const url = "http://localhost:3000/games"; //API
+//Variabler för formulär-input.
 const name = ref("");
 const year = ref("");
 const played = ref("");
+//Variabler för att skriva ut fel-/bekräftelsemeddelande.
 const error = ref("");
 const confirmation = ref("");
 
 async function fetchData() {
   try {
     const response = await fetch(url);
-    gameData.value = await response.json();
+    gameData.value = await response.json(); //Data som överförs till platsen för speldata (global tillgång).
   } catch (error) {
     console.log("Något gick fel: " + error);
   }
 }
 
 async function addGame() {
+  //Nollställa meddelanden.
   error.value = "";
   confirmation.value = "";
+  //Samlad formulärinformation.
   let gameInfo = {
     name: name.value,
     year: year.value,
     played: played.value,
   };
-
+  //felkontroll om obligatoriska fält är tomma.
   if (gameInfo.name == "" || gameInfo.played == "") {
-    error.value = "Namn och om spelet har spelats eller inte är obligatoriskt!";
+    error.value = "Namn och om spelet har spelats eller inte är obligatoriskt!"; //Felmeddelande.
     return;
   }
 
@@ -130,15 +143,15 @@ async function addGame() {
       headers: {
         "Content-type": "application/json",
       },
-      body: JSON.stringify(gameInfo),
+      body: JSON.stringify(gameInfo), //Omvandlad JSON-data med samlad formulärinput.
     });
     name.value = "";
     year.value = "";
     played.value = "";
 
-    confirmation.value = "Spel tillagt!";
+    confirmation.value = "Spel tillagt!"; //Bekräftelse.
 
-    fetchData();
+    fetchData(); //Uppdatera efter förändring av API.
   } catch (error) {
     console.log("Något gick fel: " + error);
   }
@@ -148,8 +161,8 @@ async function deleteGame(id) {
   try {
     const response = await fetch(url + "/" + id, {
       method: "DELETE",
-    });
-    fetchData();
+    }); //id som registrerats i varje skapad knapp i foreachen under template skickas med som argument för att anropa DELETE.
+    fetchData(); //Uppdatera efter förändring av API.
   } catch (error) {
     console.log("Spelet gick inte att radera: " + error);
   }

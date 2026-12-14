@@ -1,12 +1,15 @@
+<!--Knapp-komponent, generellt utseende för primära knappar.-->
 <template>
   <button @click="emits('button-click')">{{ buttonTitle }}</button>
+  <!--Skicka klickevent som emit tsm med valfri knapptext vid implementering av komponent.-->
 </template>
 <script setup>
+//Skapa props med textsträng för knapp.
 const props = defineProps({
   buttonTitle: String,
 });
 
-const emits = defineEmits(["button-click"]);
+const emits = defineEmits(["button-click"]); //Definera emit
 </script>
 <style scoped>
 button {

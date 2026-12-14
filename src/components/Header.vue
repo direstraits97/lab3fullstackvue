@@ -68,6 +68,7 @@
 }
 #banner {
   width: 100%;
+  max-width: 2000px;
 }
 header {
   background-color: black;
