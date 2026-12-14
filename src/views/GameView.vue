@@ -17,7 +17,9 @@
               <td>{{ game.name }}</td>
               <td>{{ game.year ?? "-" }}</td>
               <td>{{ game.played ? "Ja" : "Nej" }}</td>
-              <td><Button button-title="Radera" /></td>
+              <td>
+                <Button button-title="Radera" @click="deleteGame(game._id)" />
+              </td>
             </tr>
           </tbody>
         </table>
@@ -59,16 +61,28 @@ import Button from "@/components/Button.vue";
 import { ref } from "vue";
 
 const gameData = ref([]);
+const url = "http://localhost:3000/games";
 
 async function fetchData() {
   try {
-    const response = await fetch("http://localhost:3000/games");
+    const response = await fetch(url);
     gameData.value = await response.json();
   } catch (error) {
     console.log("Något gick fel");
   }
 }
 fetchData();
+
+async function deleteGame(id) {
+  try {
+    const response = await fetch(url + "/" + id, {
+      method: "DELETE",
+    });
+    fetchData();
+  } catch (error) {
+    console.log("Spelet gick inte att radera: " + error);
+  }
+}
 </script>
 <style scoped>
 table {
