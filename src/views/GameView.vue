@@ -31,6 +31,7 @@
     <section>
       <h2>Lägg till spel</h2>
       <form @submit.prevent="onSubmit">
+        <p class="error">{{ error }}</p>
         <div class="labelinput">
           <label for="gamename">Namn:*</label>
           <input type="text" id="gamename" name="name" v-model="name" />
@@ -64,6 +65,7 @@
             />
           </div>
         </div>
+        <p class="confirmation">{{ confirmation }}</p>
         <div class="buttonholder">
           <Button button-title="Lägg till" @button-click="addGame()" />
         </div>
@@ -82,6 +84,8 @@ const url = "http://localhost:3000/games";
 const name = ref("");
 const year = ref("");
 const played = ref("");
+const error = ref("");
+const confirmation = ref("");
 
 async function fetchData() {
   try {
@@ -95,11 +99,19 @@ async function fetchData() {
 console.log(gameData);
 
 async function addGame() {
+  error.value = "";
+  confirmation.value = "";
   let gameInfo = {
     name: name.value,
     year: year.value,
     played: played.value,
   };
+
+  if (gameInfo.name == "" || gameInfo.played == "") {
+    error.value = "Namn och om spelet har spelats eller inte är obligatoriskt!";
+    return;
+  }
+
   try {
     const response = await fetch(url, {
       method: "POST",
@@ -111,6 +123,8 @@ async function addGame() {
     name.value = "";
     year.value = "";
     played.value = "";
+
+    confirmation.value = "Spel tillagt!";
 
     fetchData();
   } catch (error) {

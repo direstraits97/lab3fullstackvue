@@ -41,7 +41,12 @@ h2 {
   margin-top: 50px;
   margin-bottom: 50px;
 }
-
+.error {
+  color: rgb(66, 3, 3);
+}
+.confirmation {
+  color: rgb(3, 54, 3);
+}
 @media (max-width: 600px) {
   main {
     width: 95%;
