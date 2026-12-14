@@ -18,7 +18,10 @@
               <td>{{ game.year ?? "-" }}</td>
               <td>{{ game.played ? "Ja" : "Nej" }}</td>
               <td>
-                <Button button-title="Radera" @click="deleteGame(game._id)" />
+                <Button
+                  button-title="Radera"
+                  @button-click="deleteGame(game._id)"
+                />
               </td>
             </tr>
           </tbody>
@@ -62,7 +65,7 @@
           </div>
         </div>
         <div class="buttonholder">
-          <Button button-title="Lägg till" @click="addGame()" />
+          <Button button-title="Lägg till" @button-click="addGame()" />
         </div>
       </form>
     </section>

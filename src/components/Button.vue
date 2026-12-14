@@ -1,10 +1,12 @@
 <template>
-  <button>{{ buttonTitle }}</button>
+  <button @click="emits('button-click')">{{ buttonTitle }}</button>
 </template>
 <script setup>
 const props = defineProps({
   buttonTitle: String,
 });
+
+const emits = defineEmits(["button-click"]);
 </script>
 <style scoped>
 button {
