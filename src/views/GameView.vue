@@ -34,12 +34,24 @@
         <p class="error">{{ error }}</p>
         <div class="labelinput">
           <label for="gamename">Namn:*</label>
-          <input type="text" id="gamename" name="name" v-model="name" />
+          <input
+            type="text"
+            id="gamename"
+            name="name"
+            v-model="name"
+            class="inputsize"
+          />
         </div>
         <br />
         <div class="labelinput">
           <label for="gameyear">År:</label>
-          <input type="number" id="gameyear" name="year" v-model="year" />
+          <input
+            type="number"
+            id="gameyear"
+            name="year"
+            v-model="year"
+            class="inputsize"
+          />
         </div>
         <br />
         <p>Spelat:*</p>
@@ -52,6 +64,7 @@
               name="played"
               value="true"
               v-model="played"
+              class="radiosize"
             />
           </div>
           <div class="labelinputradio">
@@ -62,6 +75,7 @@
               name="played"
               value="false"
               v-model="played"
+              class="radiosize"
             />
           </div>
         </div>
@@ -92,11 +106,9 @@ async function fetchData() {
     const response = await fetch(url);
     gameData.value = await response.json();
   } catch (error) {
-    console.log("Något gick fel");
+    console.log("Något gick fel: " + error);
   }
 }
-
-console.log(gameData);
 
 async function addGame() {
   error.value = "";
@@ -156,10 +168,10 @@ tr {
   border-bottom: 1px solid black;
 }
 td {
-  padding: 0.7rem;
+  padding: 1rem;
 }
 th {
-  padding: 0.7rem;
+  padding: 1rem;
 }
 form {
   font-family: "Google Sans", sans-serif;
@@ -173,16 +185,31 @@ form {
 }
 .radio {
   display: flex;
-  gap: 2rem;
+  gap: 4rem;
 }
 .labelinputradio {
   display: flex;
   align-items: center;
+  gap: 0.5rem;
+}
+.radiosize {
+  width: 25px;
+  height: 25px;
+  margin: 0;
+}
+.inputsize {
+  height: 25px;
 }
 
 @media (max-width: 600px) {
   #tablecontainer {
     overflow-x: auto;
+  }
+  .radio {
+    flex-direction: column;
+  }
+  .labelinputradio {
+    justify-content: space-between;
   }
 }
 </style>

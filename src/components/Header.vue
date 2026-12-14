@@ -2,14 +2,27 @@
   <header>
     <div id="logoandtitle">
       <RouterLink to="/">
-        <img src="/src/assets/logo.svg" alt="Till startsidan" />
+        <img
+          src="/src/assets/logo.svg"
+          alt="Till startsidan"
+          fetchpriority="high"
+        />
       </RouterLink>
       <h1>Josefine's Spellista</h1>
     </div>
     <div>
       <picture>
-        <source srcset="/src/assets/banner.avif" type="image/avif" />
-        <img src="/src/assets/banner.jpg" alt="" id="banner" />
+        <source
+          srcset="/src/assets/banner-L.avif"
+          type="image/avif"
+          media="(min-width: 1025px)"
+        />
+        <img
+          src="/src/assets/banner-L.jpg"
+          alt="Händer på en konsolkontroll."
+          id="banner"
+          fetchpriority="high"
+        />
       </picture>
     </div>
     <div>
@@ -84,5 +97,28 @@ ul {
 }
 .active {
   border-color: white;
+}
+
+@media (max-width: 600px) {
+  ul {
+    flex-direction: column;
+    text-align: center;
+    padding-left: 0;
+    margin: 0;
+    gap: 0;
+    border-top: 1px solid white;
+  }
+  nav {
+    padding-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    width: 100%;
+    display: block;
+  }
+  li {
+    border-bottom: 1px solid white;
+    padding-top: 5%;
+    padding-bottom: 5%;
+  }
 }
 </style>
