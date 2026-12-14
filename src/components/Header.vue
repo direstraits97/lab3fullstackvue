@@ -2,23 +2,44 @@
   <header>
     <div id="logoandtitle">
       <RouterLink to="/">
-        <img src="/src/assets/logo.svg" alt="Till startsidan" />
+        <img
+          src="/src/assets/logo.svg"
+          alt="Till startsidan"
+          fetchpriority="high"
+        />
       </RouterLink>
       <h1>Josefine's Spellista</h1>
     </div>
     <div>
       <picture>
-        <source srcset="/src/assets/banner.avif" type="image/avif" />
-        <img src="/src/assets/banner.jpg" alt="" id="banner" />
+        <source
+          srcset="/src/assets/banner-L.avif"
+          type="image/avif"
+          media="(min-width: 1025px)"
+        />
+        <img
+          src="/src/assets/banner-L.jpg"
+          alt="Händer på en konsolkontroll."
+          id="banner"
+          fetchpriority="high"
+        />
       </picture>
     </div>
     <div>
       <nav>
         <ul>
-          <li><RouterLink to="/" class="navlink">Startsida</RouterLink></li>
-          <li><RouterLink to="/spel" class="navlink">Spel</RouterLink></li>
           <li>
-            <RouterLink to="/information" class="navlink">
+            <RouterLink to="/" activeClass="active" class="navlink">
+              Startsida
+            </RouterLink>
+          </li>
+          <li>
+            <RouterLink to="/spel" class="navlink" activeClass="active">
+              Spel
+            </RouterLink>
+          </li>
+          <li>
+            <RouterLink to="/information" class="navlink" activeClass="active">
               Information
             </RouterLink>
           </li>
@@ -47,6 +68,7 @@
 }
 #banner {
   width: 100%;
+  max-width: 2000px;
 }
 header {
   background-color: black;
@@ -69,21 +91,35 @@ ul {
   position: relative;
   color: white;
   text-decoration: none;
+  border-bottom: 3px solid black;
 }
-.navlink::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 3px;
-  background-color: white;
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 0.25s ease-in-out;
+.navlink:hover {
+  border-color: white;
 }
-.navlink:hover::after,
-.navlink.router-link-active::after {
-  transform: scaleX(1);
+.active {
+  border-color: white;
+}
+
+@media (max-width: 600px) {
+  ul {
+    flex-direction: column;
+    text-align: center;
+    padding-left: 0;
+    margin: 0;
+    gap: 0;
+    border-top: 1px solid white;
+  }
+  nav {
+    padding-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    width: 100%;
+    display: block;
+  }
+  li {
+    border-bottom: 1px solid white;
+    padding-top: 5%;
+    padding-bottom: 5%;
+  }
 }
 </style>

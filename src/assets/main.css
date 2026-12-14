@@ -17,6 +17,7 @@ main {
   width: 70%;
   margin-left: auto;
   margin-right: auto;
+  max-width: 1200px;
 }
 section {
   background-color: rgba(100, 99, 100, 0.534);
@@ -31,6 +32,29 @@ section p {
   margin-left: auto;
   margin-right: auto;
 }
+section form p {
+  width: 100%;
+}
 h2 {
   text-align: center;
+}
+.buttonholder {
+  margin-top: 50px;
+  margin-bottom: 50px;
+}
+.error {
+  color: rgb(66, 3, 3);
+}
+.confirmation {
+  color: rgb(3, 54, 3);
+}
+@media (max-width: 1024px) {
+  main {
+    width: 80%;
+  }
+}
+@media (max-width: 600px) {
+  main {
+    width: 95%;
+  }
 }
