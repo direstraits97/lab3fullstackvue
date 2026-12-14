@@ -31,6 +31,19 @@ section p {
   margin-left: auto;
   margin-right: auto;
 }
+section form p {
+  width: 100%;
+}
 h2 {
   text-align: center;
+}
+.buttonholder {
+  margin-top: 50px;
+  margin-bottom: 50px;
+}
+
+@media (max-width: 600px) {
+  main {
+    width: 95%;
+  }
 }

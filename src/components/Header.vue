@@ -15,10 +15,18 @@
     <div>
       <nav>
         <ul>
-          <li><RouterLink to="/" class="navlink">Startsida</RouterLink></li>
-          <li><RouterLink to="/spel" class="navlink">Spel</RouterLink></li>
           <li>
-            <RouterLink to="/information" class="navlink">
+            <RouterLink to="/" activeClass="active" class="navlink">
+              Startsida
+            </RouterLink>
+          </li>
+          <li>
+            <RouterLink to="/spel" class="navlink" activeClass="active">
+              Spel
+            </RouterLink>
+          </li>
+          <li>
+            <RouterLink to="/information" class="navlink" activeClass="active">
               Information
             </RouterLink>
           </li>
@@ -69,21 +77,12 @@ ul {
   position: relative;
   color: white;
   text-decoration: none;
+  border-bottom: 3px solid black;
 }
-.navlink::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 3px;
-  background-color: white;
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 0.25s ease-in-out;
+.navlink:hover {
+  border-color: white;
 }
-.navlink:hover::after,
-.navlink.router-link-active::after {
-  transform: scaleX(1);
+.active {
+  border-color: white;
 }
 </style>
