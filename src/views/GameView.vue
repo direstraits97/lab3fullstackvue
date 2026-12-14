@@ -27,30 +27,42 @@
     </section>
     <section>
       <h2>Lägg till spel</h2>
-      <form>
+      <form @submit.prevent="onSubmit">
         <div class="labelinput">
-          <label for="gamename">Namn:</label>
-          <input type="text" id="gamename" name="gamename" />
+          <label for="gamename">Namn:*</label>
+          <input type="text" id="gamename" name="name" v-model="name" />
         </div>
         <br />
         <div class="labelinput">
           <label for="gameyear">År:</label>
-          <input type="number" id="gameyear" name="gameyear" />
+          <input type="number" id="gameyear" name="year" v-model="year" />
         </div>
         <br />
-        <p>Spelat:</p>
+        <p>Spelat:*</p>
         <div class="radio">
           <div class="labelinputradio">
             <label for="yes">Ja</label>
-            <input type="radio" id="yes" name="played" value="true" />
+            <input
+              type="radio"
+              id="yes"
+              name="played"
+              value="true"
+              v-model="played"
+            />
           </div>
           <div class="labelinputradio">
             <label for="no">Nej</label>
-            <input type="radio" id="no" name="played" value="false" />
+            <input
+              type="radio"
+              id="no"
+              name="played"
+              value="false"
+              v-model="played"
+            />
           </div>
         </div>
         <div class="buttonholder">
-          <Button button-title="Lägg till" />
+          <Button button-title="Lägg till" @click="addGame()" />
         </div>
       </form>
     </section>
@@ -60,8 +72,13 @@
 import Button from "@/components/Button.vue";
 import { ref } from "vue";
 
+fetchData();
+
 const gameData = ref([]);
 const url = "http://localhost:3000/games";
+const name = ref("");
+const year = ref("");
+const played = ref("");
 
 async function fetchData() {
   try {
@@ -71,7 +88,32 @@ async function fetchData() {
     console.log("Något gick fel");
   }
 }
-fetchData();
+
+console.log(gameData);
+
+async function addGame() {
+  let gameInfo = {
+    name: name.value,
+    year: year.value,
+    played: played.value,
+  };
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-type": "application/json",
+      },
+      body: JSON.stringify(gameInfo),
+    });
+    name.value = "";
+    year.value = "";
+    played.value = "";
+
+    fetchData();
+  } catch (error) {
+    console.log("Något gick fel: " + error);
+  }
+}
 
 async function deleteGame(id) {
   try {
